@@ -266,7 +266,7 @@ Questions for the SOC analyst: what belongs in the Quick confirm overview, is a 
 
 **AI note:** The agent followed my rule word for word and moved the buttons to the top. It did what I wrote, not what I meant. It also flagged the conflict between the new rule and the old skill rule by itself, before building.
 
-## Day 9 (Thu 26 Nov)
+## Day 9 First expert test of concept C v2.1
 * **Date:** 26 November 2026
 * **Focus:** First expert test of concept C v2.1, and turning the findings into decisions.
 

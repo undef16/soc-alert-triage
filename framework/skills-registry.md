@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | requirements-review | 1 | own | - | - | planned |
 | wireframe | 3 | own | none | 0.4 | active |
-| review | 4A | own | - | - | planned |
+| review | 4A | own | none | 0.2 | active |
 | critique | 4 | - | - | - | dropped (ADR-08) |
 | handover | 7 | own | - | - | planned |
 
