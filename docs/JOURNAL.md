@@ -267,7 +267,7 @@ Questions for the SOC analyst: what belongs in the Quick confirm overview, is a 
 **AI note:** The agent followed my rule word for word and moved the buttons to the top. It did what I wrote, not what I meant. It also flagged the conflict between the new rule and the old skill rule by itself, before building.
 
 ## Day 9 First expert test of concept C v2.1
-* **Date:** 26 November 2026
+* **Date:** Day 9 of 21-day Sprint (November 26, 2026)
 * **Focus:** First expert test of concept C v2.1, and turning the findings into decisions.
 
 **What:** I showed concept [C v2.1](/concepts/c-v2-1) to a security expert in a 20 minute call. The screens were static images, and he described what he would do on each one. He gave ten findings. I put them in a table, each with three possible solutions, and chose 8 to take and 2 to drop.
@@ -296,25 +296,31 @@ I also decided how the skill works: it proposes a score tied to what it saw on a
 
 **AI note:** The advisor pulled me toward side work: a layer map of another product and more detail on mapping the findings. I stopped it. My process is concept, then prototype, then handover. Its new plan also had no prototype step. Rule: check the AI's plan against the steps of my process, not only against the task list.
 
-## Day 11: The skill reads code, I read the screen
-* **Date:** 1 December 2026
-* **Focus:** Concept C v3 from the expert findings, a skill review run, and C v3.1 from my own blind review.
+## Day 11: From expert findings to a Carbon prototype
+* **Date:**  Day 11 of 21-day Sprint (December 1, 2026)
+* **Focus:** Concept C v3 and C v3.1, a skill review run, and the first working prototype on Carbon.
 
-**What:** I closed ADR-06: Carbon is the only styling system for the prototype and the handover. I built concept C v3 from the decisions I took after the expert session ([C v3](/concepts/c-v3)). Then I did my own blind review, ran the review skill v0.2 on the same concept, and built C v3.1 from my review ([C v3.1](/concepts/c-v3-1)). All concepts: [/concepts](/concepts).
+**What:** I closed ADR-06: Carbon is the only styling system for the prototype and the handover. I built concept C v3 from the decisions I took after the expert session ([C v3](https://soc-alert-triage.vercel.app/concepts/c-v3)), did my own blind review, ran the review skill v0.2 on it, and built C v3.1 from my review ([C v3.1](https://soc-alert-triage.vercel.app/concepts/c-v3-1)). Then I turned C v3.1 into a working prototype on Carbon ([prototype](https://soc-alert-triage.vercel.app/prototype)). All concepts: [/concepts](https://soc-alert-triage.vercel.app/concepts).
 
-**Why:** Tomorrow the concept becomes a real prototype on Carbon. Before that, the flow must be right: how the queue works, what the analyst reads, and how one decision is made. The skill run shows how much of my review the skill can do alone.
+**Why:** The goal of the sprint is the path from an AI prototype to a product. The wireframe gave me the flow. The prototype shows the same flow on a real design system, so a developer can take it.
 
-**How:** The agent made a plan first, and I changed it before the build. My corrections:
+**How:** The agent made a plan first for the concepts, and I changed it before each build. The first prototype build took about 50 minutes. Then I did several short fix rounds by looking at the screen. My corrections:
 - The AI put the evidence facts into Context. I moved them to What happened, because what happened and what is around it are two different things.
 - The AI made the severity counts change with the status segment. I asked for a fixed shift summary, because the expert wanted to see the whole night at once.
 - The AI gave me three filters on top of each other. I kept two tabs, Needs review and Done, and severity under them.
 - Titles and texts were cut. I asked to show everything, with View more for long parts.
-- Three action buttons looked like three separate decisions. I made one dropdown with an explanation for each option, and one Apply button.
+- Three action buttons looked like three separate decisions. I made one dropdown with an explanation for each option.
 - The link icon told me nothing. I asked for plain words.
 - I read the severity filter as radio buttons, but it was a toggle: with nothing on, the list shows all severities. I kept this model to test it.
-- In the popup, the buttons were stacked. I asked for one footer row, the Carbon way.
 - The mockup did not show what happens to the alert in the list after Apply. I asked for that moment as its own frame.
+- The first prototype used Carbon components but kept the wireframe layout: no spacing, no type scale, no panels. I asked for a visual pass with Carbon's own layout and type system.
+- After that pass, Carbon's styles still did not work. I asked the agent to find the cause first, not to add more styling on top.
+- In the wireframe, View more opened the panel full screen. I meant it as an example, not the rule. In the prototype it expands in place, and the list stays visible.
+- The selected severity was hard to see. I asked for a clear selected state on the filter tags.
+- The list header repeated the tab and looked like a button. I replaced it with a count and a sort control. I took sort back after I saw the real prototype.
+- I put Reject before Modify in the action list: first the two clear answers, then the custom one.
+- One Apply button for every action hid what I was about to do. Now the button says the action, and Reject is red.
 
-**Lesson:** The skill reviewed the code, not the screen. Most of my findings were visual (cut text, unclear icons, conflicting filters), and the skill did not see them. It also marked my own decisions as problems, because it did not know them. It did find one real regression: the detail panel no longer started with severity. Next skill version: screenshots of every frame, a list of my decisions as input, and a few new checks from what it missed. These are a draft from one run, in memory/skill-lessons.md.
+**Lesson:** The skill reviewed the code, not the screen. Most of my findings were visual, and the skill did not see them. It also marked my own decisions as problems, because it did not know them. It did find one real regression: the detail panel no longer started with severity. These lessons are a draft from one run, in memory/skill-lessons.md. A second lesson: "use Carbon" is not enough for the agent. Without layout, spacing and type rules, it builds a wireframe with Carbon parts. The handover must say this clearly.
 
 **AI note:** The skill stopped itself: its own rule says the builder does not review. I chose a fresh agent with no context, but the agent ran the review in the same session. The card says it is not blind, so it does not count as equal to a blind run.

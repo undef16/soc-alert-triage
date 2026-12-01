@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Tailwind scans the project for class names. /prototype is Carbon only, so it is not scanned (ADR-06). */
+@source not "./prototype";
 
 :root {
   --background: #ffffff;
@@ -19,7 +21,18 @@
   }
 }
 
+/* Same as the Tailwind classes the root layout had (h-full antialiased, min-h-full flex flex-col).
+   They moved here so the root layout carries no Tailwind and older pages look the same. */
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;

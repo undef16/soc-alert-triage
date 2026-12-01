@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+// Template page, built on Tailwind. It keeps Tailwind until the old pages are cleaned up (ADR-06).
+import "./globals.css";
 
 export default function Home() {
   return (
