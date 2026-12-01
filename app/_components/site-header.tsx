@@ -9,7 +9,9 @@ export function SiteHeader() {
   return (
     <header className={`${inter.className} site-header`}>
       <div className="site-header-inner">
-        <span className="site-header-brand">Yuri Moshayev</span>
+        <a href="https://soc-alert-triage.vercel.app" className="site-header-link">
+          <span className="site-header-brand">Yuri Moshayev</span>
+          </a>
         <a href="https://yuri-moshayev.vercel.app/" className="site-header-link">
           Portfolio
         </a>
