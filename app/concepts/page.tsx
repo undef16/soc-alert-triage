@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Step 2. Index of greyscale wireframe concepts for the alert list and alert detail.",
 };
 
-// Index page: the questions, the comparison and a link to each concept. Screens live on /concepts/a, /b, /c, /c-v2, /c-v2-1 and /c-v3.
+// Index page: the questions, the comparison and a link to each concept. Screens live on /concepts/a, /b, /c, /c-v2, /c-v2-1, /c-v3 and /c-v3-1.
 export default function ConceptsIndexPage() {
   return (
     <main className="concepts-page">

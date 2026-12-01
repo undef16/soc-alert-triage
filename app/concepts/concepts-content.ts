@@ -103,6 +103,22 @@ export const CONCEPTS = [
     tradeoff: "Good: the shift is summarized at the top, linked alerts show before opening, and the analyst can approve a different action. Costs: a long detail panel, and linked alerts, context and other measures are fake until real sources exist.",
     assumes: "Scans the severity bar first, works the highest severity, and reads each detail top-down before deciding.",
   },
+  {
+    id: "C31",
+    label: "C v3.1",
+    slug: "c-v3-1",
+    name: "Case file with tabs and one action",
+    kind: "novel",
+    idea: "A revision of C v3 from the owner's blind review. Needs review and Done tabs, a severity bar inside the tab, text that wraps instead of being cut, and one action dropdown with Apply, also inside the linked-alerts popup.",
+    answers: [
+      "Every open alert is in Needs review. Alerts with no review rule carry the tag \"AI ready\", and their dropdown starts at Accept. Every alert has the tick \"I reviewed the evidence\", and Apply needs the tick and an action. Clicks from the start screen: AI-ready alert 3 (select, tick, Apply). Other alerts 5 (select, open the dropdown, pick, tick, Apply). Modify adds typing. Reaching a row lower in the list can add a scroll or a severity click. The tick is a statement, not proof of a review.",
+      "Two tabs: Needs review and Done. Inside a tab: severity, then oldest. The severity bar counts the alerts in the active tab, and a click filters inside the tab. No sort control.",
+      "After Apply the alert leaves the Needs review list at once, and both counters change. The panel keeps the record with the line \"Moved to Done\". The Done row shows a mark and a word (Accepted, Modified, Rejected). The record holds the result, the action (the analyst's own action for Modify), the tick as set, who and when as placeholders. No Undo and no next step after Reject.",
+      "Row, three lines: severity and time, with the result (or the AI ready tag) on the right; id: title, wrapped; \"n linked\" when there are links. Detail: severity, then id: title, then alert details (time first), what happened (preview, View more for every field), context, linked alerts, recommendations with the full action and all other measures.",
+    ],
+    tradeoff: "Good: nothing is cut, decided alerts leave the queue, and the analyst can decide from the linked-alerts view. Costs: the panel is taller than the screen and must scroll, and the pre-set Accept on AI-ready alerts makes approving the AI one tick away.",
+    assumes: "Works the Needs review tab by severity, scrolls each detail down to the recommendations, and checks linked alerts before deciding.",
+  },
 ] as const;
 
 // Fields the screens need and the repo does not have. Listed, not filled.

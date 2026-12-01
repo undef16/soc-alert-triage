@@ -279,3 +279,42 @@ Questions for the SOC analyst: what belongs in the Quick confirm overview, is a 
 **Lesson:** Review criteria that I wrote before meeting an expert missed whole areas of what he cared about. Calibrating the skill only on my own judgment would have kept those gaps. The expert findings show where the criteria must grow, and they stay a draft until a second session confirms them.
 
 **AI note:** The advisor said the review skill v0.1 was ready to run. It was not in the repo. I found it when I asked where my criteria were, and I also found the criteria file in the wrong folder. Rule: before a step that uses a skill, check that the skill is in the repo.
+
+## Day 10: Review skill, two iterations
+* **Date:** Day 10 of 21-day Sprint (November 30, 2026)
+* **Focus:** Writing the review skill from my own blind review and tuning it on what the expert found.
+
+**What:** I wrote the review skill 0.1 and ran it blind on [C v2.1](/concepts/c-v2-1). Then I compared its card with the expert's findings and made skill 0.2. Both cards are in docs/reviews/.
+
+**Why:** Step 4 needs a skill that reviews a concept the way I do, so the next designer does not start from zero. The expert session gave me something to check it against.
+
+**How:** Skill 0.1 came from my review criteria and my Day 8 corrections, written as general checks with no product facts. It read only the concept, not my review and not the expert notes. It found the expert's points on missing evidence and on Reject, and it raised the autopilot question about the tick. It missed whole themes: links between items, more than one next step, the queue after a decision, and how the list and the detail work together. In 0.2 I added six checks from the expert session in their own section, marked "pending confirmation". All six break on C v2.1. The criterion scores did not move.
+
+I also decided how the skill works: it proposes a score tied to what it saw on a named screen. The decision stays with me, in a field the skill never fills.
+
+**Lesson:** A skill built only from my own review repeats my blind spots. The expert's themes go in a separate section, so I can see what came from me and what came from one session. A broken check and a lower score are not the same thing yet. I will decide that when a second source confirms the checks.
+
+**AI note:** The advisor pulled me toward side work: a layer map of another product and more detail on mapping the findings. I stopped it. My process is concept, then prototype, then handover. Its new plan also had no prototype step. Rule: check the AI's plan against the steps of my process, not only against the task list.
+
+## Day 11: The skill reads code, I read the screen
+* **Date:** 1 December 2026
+* **Focus:** Concept C v3 from the expert findings, a skill review run, and C v3.1 from my own blind review.
+
+**What:** I closed ADR-06: Carbon is the only styling system for the prototype and the handover. I built concept C v3 from the decisions I took after the expert session ([C v3](/concepts/c-v3)). Then I did my own blind review, ran the review skill v0.2 on the same concept, and built C v3.1 from my review ([C v3.1](/concepts/c-v3-1)). All concepts: [/concepts](/concepts).
+
+**Why:** Tomorrow the concept becomes a real prototype on Carbon. Before that, the flow must be right: how the queue works, what the analyst reads, and how one decision is made. The skill run shows how much of my review the skill can do alone.
+
+**How:** The agent made a plan first, and I changed it before the build. My corrections:
+- The AI put the evidence facts into Context. I moved them to What happened, because what happened and what is around it are two different things.
+- The AI made the severity counts change with the status segment. I asked for a fixed shift summary, because the expert wanted to see the whole night at once.
+- The AI gave me three filters on top of each other. I kept two tabs, Needs review and Done, and severity under them.
+- Titles and texts were cut. I asked to show everything, with View more for long parts.
+- Three action buttons looked like three separate decisions. I made one dropdown with an explanation for each option, and one Apply button.
+- The link icon told me nothing. I asked for plain words.
+- I read the severity filter as radio buttons, but it was a toggle: with nothing on, the list shows all severities. I kept this model to test it.
+- In the popup, the buttons were stacked. I asked for one footer row, the Carbon way.
+- The mockup did not show what happens to the alert in the list after Apply. I asked for that moment as its own frame.
+
+**Lesson:** The skill reviewed the code, not the screen. Most of my findings were visual (cut text, unclear icons, conflicting filters), and the skill did not see them. It also marked my own decisions as problems, because it did not know them. It did find one real regression: the detail panel no longer started with severity. Next skill version: screenshots of every frame, a list of my decisions as input, and a few new checks from what it missed. These are a draft from one run, in memory/skill-lessons.md.
+
+**AI note:** The skill stopped itself: its own rule says the builder does not review. I chose a fresh agent with no context, but the agent ran the review in the same session. The card says it is not blind, so it does not count as equal to a blind run.

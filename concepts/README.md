@@ -11,6 +11,7 @@ Pages (run `npm run dev`, then open):
 - [Concept C v2: Case file with lanes](http://localhost:3000/concepts/c-v2): `/concepts/c-v2` (a revision of C)
 - [Concept C v2.1: Case file with lanes](http://localhost:3000/concepts/c-v2-1): `/concepts/c-v2-1` (a revision of C v2, its own page)
 - [Concept C v3: Case file with severity bar](http://localhost:3000/concepts/c-v3): `/concepts/c-v3` (a revision of C v2.1, its own page)
+- [Concept C v3.1: Case file with tabs and one action](http://localhost:3000/concepts/c-v3-1): `/concepts/c-v3-1` (a revision of C v3, its own page)
 
 Each concept page starts with the design questions and its own answers, then the idea, trade-off, analyst assumption and screens. A toggle at the top of each page shows the Carbon pattern labels.
 
@@ -39,6 +40,7 @@ Design questions are section 8 of [`docs/REQUIREMENTS.md`](../docs/REQUIREMENTS.
 | [C v2. Case file with lanes](#c-v2-case-file-with-lanes) ([page](http://localhost:3000/concepts/c-v2)) | A revision of C. A lane switch, a list and one case file. The decision block comes last. | novel |
 | [C v2.1. Case file with lanes](#c-v21-case-file-with-lanes) ([page](http://localhost:3000/concepts/c-v2-1)) | A revision of C. Lanes with filter and sort, one case file, and a decision panel that holds the recommended action. | novel |
 | [C v3. Case file with severity bar](#c-v3-case-file-with-severity-bar) ([page](http://localhost:3000/concepts/c-v3)) | A revision of C v2.1. Severity bar and status segments over one list, a detail in five sections, Accept / Modify / Reject. | novel |
+| [C v3.1. Case file with tabs and one action](#c-v31-case-file-with-tabs-and-one-action) ([page](http://localhost:3000/concepts/c-v3-1)) | A revision of C v3. Needs review and Done tabs, text that wraps, one action dropdown with Apply, also in the linked-alerts popup. | novel |
 
 ## A. Ranked queue
 
@@ -150,6 +152,56 @@ Measures are placeholders. Real measures come from the security reviewer.
 **Not drawn:** a Modify record as its own frame (it looks like the Accept record, with Modified and the custom action), the Ready to confirm segment and a severity filter with no matches.
 **Not reviewed:** no self-review and no review skill run, on the owner's instruction.
 
+## C v3.1. Case file with tabs and one action
+
+**Idea:** a revision of C v3 from the owner's blind review, on its own page (`/concepts/c-v3-1`). C v3 keeps its page. Needs review and Done tabs, a severity bar inside the tab, text that wraps instead of being cut, and one action dropdown with Apply, also inside the linked-alerts popup.
+
+| Question | Answer |
+|---|---|
+| 1. Quick confirm or investigate | Every open alert is in Needs review. Alerts with no review rule carry the tag "AI ready", and their dropdown starts at Accept. Every alert has the tick, and Apply needs the tick and an action. Clicks from the start screen: AI-ready alert 3 (select, tick, Apply). Other alerts 5 (select, open the dropdown, pick, tick, Apply). Modify adds typing. Reaching a lower row can add a scroll or a severity click. The tick is a statement, not proof of a review. |
+| 2. Sorting | Two tabs: Needs review and Done. Inside a tab: severity, then oldest. The severity bar counts the alerts in the active tab, and a click filters inside the tab. No sort control. |
+| 3. After confirm or reject | After Apply the alert leaves the Needs review list at once, and both counters change. The panel keeps the record with the line "Moved to Done". The Done row shows a mark and a word (Accepted, Modified, Rejected). The record holds the result, the action (the analyst's own action for Modify), the tick as set, who and when as placeholders. No Undo and no next step after Reject. |
+| 4. Fields | Row, three lines: severity and time, with the result (or the AI ready tag) on the right; `id: title`, wrapped; "n linked" when there are links. Detail: severity, then `id: title`, then alert details (time first), what happened (preview, View more for every field), context, linked alerts, recommendations with the full action and all other measures. |
+
+**What changed from C v3:**
+- **List:**
+  - Two tabs (Needs review, Done) replace the four status segments.
+  - The severity bar counts inside the active tab.
+  - Rows have three lines: severity and time, with the result (`✓ Accepted`, `✓ Modified`, `✗ Rejected`) or the "AI ready" tag on the right; the title, wrapped; "n linked" as plain text when there are links.
+- **Detail:**
+  - Severity first, then `id: title`.
+  - The empty state is centered teaser text.
+  - The time sits right under "Alert details".
+  - "What happened" is a preview with View more. View more fills the screen and shows every evidence field and every alert field in full.
+  - Nothing is cut: lines wrap.
+- **Action:**
+  - One dropdown ("Choose your action": Accept, Modify, Reject) replaces the three buttons. The caption shows to the right of the dropdown.
+  - Custom action appears only for Modify.
+  - Every alert has the tick. Apply needs the tick and an action.
+  - AI-ready alerts start with Accept chosen.
+  - The linked-alerts popup follows the modal pattern: an X close in the title bar, the same dropdown and tick, and one footer row with Cancel on the left and Apply (primary) on the right.
+- **Frames:**
+  - Captions say what the frame shows, with no click counts. The click counts are in the answer to question 1.
+  - A frame right after Apply, still on the Needs review tab: the alert has left the list, the counters show Needs review 14 and Done 1, and the panel keeps the record with "Moved to Done". The Done tab frames follow it.
+  - The detail is taller than the frame, so five frames show it scrolled down to the recommendations, with a scroll mark.
+
+**Data:** no new data. The same fake values from `data/wireframe/c-v3-extras.json`. "AI ready" is `needs_human_review = false` in the eval labels.
+Measures are placeholders. Real measures come from the security reviewer.
+**Conflicts with the wireframe skill, kept as the owner's decisions:**
+- "max 1 line of text per block": text wraps here.
+- "count the clicks" in captions: the counts are in the question 1 answer instead.
+
+The skill is not changed.
+**Trade-off:** good: nothing is cut, decided alerts leave the queue, and the analyst can decide from the linked-alerts view. Costs: the panel is taller than the screen and must scroll, and the pre-set Accept on AI-ready alerts makes approving the AI one tick away.
+**Assumes about the analyst:** works the Needs review tab by severity, scrolls each detail down to the recommendations, and checks linked alerts before deciding.
+**Not drawn:**
+- the dropdown open with its three options
+- the state after Apply inside the popup (assumed: the popup closes and the alert moves to Done)
+- a severity filter in the Done tab
+- the top of a scrolled panel for alert-011
+
+**Not reviewed:** no self-review and no review skill run, on the owner's instruction.
+
 ## Open questions
 
 - **Will analysts tick "I reviewed the evidence" on autopilot?** Ask the SOC analyst. (C v2, C v2.1)
@@ -161,6 +213,8 @@ Measures are placeholders. Real measures come from the security reviewer.
 - **Where do linked alerts, context and other measures come from in a real product?** All fake in v3. Ask the security reviewer. (C v3)
 - **Does Reject need a reason?** v3 has none. The custom action field could hold one. Ask the SOC analyst. (C v3, assumption)
 - **Does the severity filter combine with every segment, or reset it?** v3 draws the filter in All only. (C v3, assumption)
+- **Does a pre-set Accept on AI-ready alerts make approval too easy?** One tick and Apply approve the AI. Ask the SOC analyst. (C v3.1)
+- **Is a long scrolling detail panel acceptable during a shift, or should sections collapse?** Ask the SOC analyst. (C v3.1)
 
 Fields the screens need and the repo does not have. They are listed, not filled.
 
@@ -177,13 +231,13 @@ Fields the screens need and the repo does not have. They are listed, not filled.
 ## Files
 
 - `app/concepts/page.tsx`: index page (questions, comparison table, links, missing fields).
-- `app/concepts/a/page.tsx`, `b/page.tsx`, `c/page.tsx`, `c-v2/page.tsx`, `c-v2-1/page.tsx`, `c-v3/page.tsx`: one route per concept. All render `concept-page.tsx`.
+- `app/concepts/a/page.tsx`, `b/page.tsx`, `c/page.tsx`, `c-v2/page.tsx`, `c-v2-1/page.tsx`, `c-v3/page.tsx`, `c-v3-1/page.tsx`: one route per concept. All render `concept-page.tsx`.
 - `app/concepts/concept-page.tsx`: question-and-answer header, idea, card and screens of one concept.
 - `app/concepts/concepts-content.ts`: design questions, concept answers, missing fields.
-- `app/concepts/concept-a.tsx`, `concept-b.tsx`, `concept-c.tsx`, `concept-c2.tsx`, `concept-c21.tsx`, `concept-c3.tsx`: one file per concept.
+- `app/concepts/concept-a.tsx`, `concept-b.tsx`, `concept-c.tsx`, `concept-c2.tsx`, `concept-c21.tsx`, `concept-c3.tsx`, `concept-c31.tsx`: one file per concept.
 - `app/concepts/concepts-frame.tsx`: shared frame, blocks and thumbnails.
 - `app/concepts/concepts-data.ts`: loads the eval set and recorded answers, ranks the list.
 - `app/concepts/concepts-v3-data.ts`: loads the C v3 wireframe data and sorts the list by severity.
 - `data/wireframe/c-v3-extras.json`: fake linked alerts, context, counts and measures for C v3.
 - `app/concepts/concepts.css`: plain CSS, prefixed `concepts-`.
-- Prompts for this step: [`docs/prompts/2026-11-20-wireframe-concepts.md`](../docs/prompts/2026-11-20-wireframe-concepts.md); C v3: [`docs/prompts/2026-12-01-concept-c-v3.md`](../docs/prompts/2026-12-01-concept-c-v3.md).
+- Prompts for this step: [`docs/prompts/2026-11-20-wireframe-concepts.md`](../docs/prompts/2026-11-20-wireframe-concepts.md); C v3: [`docs/prompts/2026-12-01-concept-c-v3.md`](../docs/prompts/2026-12-01-concept-c-v3.md); C v3.1: [`docs/prompts/2026-12-01-concept-c-v3-1.md`](../docs/prompts/2026-12-01-concept-c-v3-1.md).

@@ -5,13 +5,14 @@ import { ConceptC } from "./concept-c";
 import { ConceptC2 } from "./concept-c2";
 import { ConceptC21 } from "./concept-c21";
 import { ConceptC3 } from "./concept-c3";
+import { ConceptC31 } from "./concept-c31";
 import { CONCEPTS, QUESTIONS } from "./concepts-content";
 import "./concepts.css";
 
-const SCREENS = { A: ConceptA, B: ConceptB, C: ConceptC, C2: ConceptC2, C21: ConceptC21, C3: ConceptC3 };
+const SCREENS = { A: ConceptA, B: ConceptB, C: ConceptC, C2: ConceptC2, C21: ConceptC21, C3: ConceptC3, C31: ConceptC31 };
 
 // One concept on its own page, so it can be linked alone. The screens are unchanged.
-export function ConceptPage({ id }: { id: "A" | "B" | "C" | "C2" | "C21" | "C3" }) {
+export function ConceptPage({ id }: { id: "A" | "B" | "C" | "C2" | "C21" | "C3" | "C31" }) {
   const c = CONCEPTS.find((x) => x.id === id)!;
   const Screens = SCREENS[id];
   return (

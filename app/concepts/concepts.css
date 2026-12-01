@@ -205,3 +205,53 @@
 .concepts-c3-trow { display: grid; grid-template-columns: 5.5em 5em 7em minmax(0, 1fr) 12em; gap: 0.5em; padding: 0.2em 0.4em; border-bottom: 1px solid #ddd; }
 .concepts-c3-trow span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .concepts-c3-thead { background: #e5e5e5; font-weight: bold; }
+
+/* Concept C v3.1: own classes, so earlier concepts stay exactly as they were.
+   Text wraps and is never cut inside .concepts-c31, so the one-line rule above is lifted here. */
+.concepts-c31 .concepts-box { white-space: normal; }
+.concepts-c31 .concepts-line { white-space: normal; overflow: visible; text-overflow: clip; }
+.concepts-split-c31 { grid-template-columns: 34% 1fr; }
+.concepts-split-c31-full { grid-template-columns: 1fr; }
+.concepts-c31-list { min-width: 0; font-size: 0.85em; }
+.concepts-c31-list .concepts-block { margin-bottom: 0.3em; }
+.concepts-c31-item { border: 1px solid #aaa; padding: 0.2em 0.4em; margin-bottom: 0.3em; background: #fff; min-width: 0; }
+.concepts-c31-selected { border: 0.2em solid #222; background: #d4d4d4; font-weight: bold; }
+.concepts-c31-itemtop { display: flex; align-items: center; gap: 0.4em; }
+.concepts-c31-grow { flex: 1; min-width: 0; }
+.concepts-c31-title { white-space: normal; }
+.concepts-c31-result { font-weight: bold; white-space: nowrap; }
+.concepts-c31-detail { position: relative; min-width: 0; height: 100%; overflow: hidden; font-size: 0.8em; background: #fff; padding-right: 1em; }
+.concepts-c31-detail .concepts-block { margin-bottom: 0.3em; }
+.concepts-c31-head { background: #fff; border-width: 0 0 2px; border-color: #444; }
+.concepts-c31-headtitle { font-size: 1.15em; font-weight: bold; margin-top: 0.2em; }
+.concepts-c31-h { font-size: 0.85em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; color: #333; }
+.concepts-c31-sub { font-weight: bold; margin-top: 0.3em; }
+.concepts-c31-origin { font-size: 0.85em; color: #555; }
+.concepts-c31-muted { color: #777; }
+.concepts-c31-link { text-decoration: underline; text-underline-offset: 3px; font-weight: bold; }
+.concepts-c31-field { padding: 0.15em 0; border-bottom: 1px solid #ddd; }
+.concepts-c31-above { color: #555; font-style: italic; border-bottom: 1px dashed #999; padding: 0.2em 0; margin-bottom: 0.4em; }
+.concepts-c31-empty { height: 100%; display: grid; place-items: center; text-align: center; padding: 2em; border: 1px dashed #999; background: #f7f7f7; color: #444; font-size: 1.2em; }
+.concepts-c31-actrow { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: 0.6em; align-items: center; margin: 0.3em 0; }
+.concepts-c31-actrow .concepts-block { margin: 0; }
+.concepts-c31-dropdown { background: #fff; border-color: #444; }
+.concepts-c31-caption { white-space: normal; }
+.concepts-c31-input { background: #fff; border-bottom: 2px solid #444; }
+.concepts-c31-scroll { position: absolute; top: 0; right: 0; bottom: 0; width: 0.5em; background: #e5e5e5; }
+.concepts-c31-thumb { position: absolute; left: 0; right: 0; height: 40%; background: #888; }
+.concepts-c31-thumb-top { top: 0; }
+.concepts-c31-thumb-bottom { bottom: 0; }
+.concepts-c31-table { padding: 0; background: #fff; }
+.concepts-c31-trow { display: grid; grid-template-columns: 5.5em 4.5em 6.5em minmax(0, 1fr) 11em; gap: 0.5em; padding: 0.2em 0.4em; border-bottom: 1px solid #ddd; }
+.concepts-c31-thead { background: #e5e5e5; font-weight: bold; }
+.concepts-c31-linked { font-size: 0.9em; color: #444; }
+.concepts-c31-modal { padding: 0; }
+.concepts-c31-modalhead { display: flex; align-items: center; gap: 0.6em; font-weight: bold; padding: 0.4em 0.6em; border-bottom: 1px solid #888; }
+.concepts-c31-x { font-size: 1.2em; line-height: 1; padding: 0 0.2em; }
+.concepts-c31-modal > .concepts-line,
+.concepts-c31-modal > .concepts-block,
+.concepts-c31-modal > .concepts-c31-sub,
+.concepts-c31-modal > .concepts-c31-actrow { margin-left: 0.6em; margin-right: 0.6em; }
+.concepts-c31-modalfoot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #888; margin-top: 0.4em; }
+.concepts-c31-modalfoot .concepts-block { margin: 0; }
+.concepts-c31-modalfoot .concepts-box { border-width: 0; padding: 0.6em; }
