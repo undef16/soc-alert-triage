@@ -44,11 +44,14 @@
   * The test depends on the developer's availability, so Phase 3 timing depends on the call.
 * **Status:** Accepted. The developer has been contacted. The call is pending.
 
-## ADR-06: Styling: Carbon vs Tailwind
-* **Context:** Both `@carbon/react` and Tailwind are installed. Tailwind came with the project template. Two styling systems in one codebase would weaken the handover: a developer would not know which to use, and the same screen could be styled two ways.
-* **Decision:** Open. This must be decided before the first UI screen is built. Until then, no new UI is built with Tailwind (see `CLAUDE.md`).
-* **Consequences:** Pending. Whichever option is chosen, the other is removed or limited to a stated role, and the handover package describes a single styling approach.
-* **Status:** Open
+**ADR-06: Styling: Carbon vs Tailwind** (Status: Accepted, 2026-12-01)
+
+- Decision: Carbon (`@carbon/react`) is the only styling system for the prototype and the handover package.
+- Why: ADR-01 already chose Carbon. It gives ready components, tokens and accessibility rules that a developer and their AI agent can follow without guessing. One system means one way to build a screen.
+- Tailwind came with the project template. It will be removed from the prototype code as the first step of the prototype work.
+- Wireframe concept pages under /concepts are working files, not part of the handover. If they use Tailwind, it stays there only. No new code uses it.
+- The handover package and the UX rules skill describe Carbon only.
+- Trade-off: Carbon looks heavier than a custom style. For an enterprise SOC tool this is fine, because consistency and speed matter more here.
 
 ## ADR-07: AI provider adapter
 * **Context:** The product must not depend on one model vendor, and the demo must keep working without network or an API key. The app is deployed publicly on Vercel, and the triage route has no protection yet, so anyone who can reach it could trigger paid model calls.

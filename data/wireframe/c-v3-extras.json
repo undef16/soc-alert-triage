@@ -1,0 +1,79 @@
+{
+  "note": "Wireframe data for concept C v3 only. Not part of the eval set, not used by the triage pipeline. Every value is marked: fake = invented for the wireframe, payload = read from raw_payload, derived = computed from the alert. IPs are documentation ranges.",
+  "linked": {
+    "alert-001": {
+      "summary": "same host srv-sql-01 and IP 203.0.113.45",
+      "alerts": [
+        { "id": "alert-906", "source": "Network", "timestamp": "2026-11-03T02:14:31Z", "title": "Outbound HTTP to 203.0.113.45 from srv-sql-01", "reason": "same host and IP", "fake": true },
+        { "id": "alert-909", "source": "EDR", "timestamp": "2026-11-03T02:16:02Z", "title": "New service installed on srv-sql-01", "reason": "same host, 2 min later", "fake": true }
+      ]
+    },
+    "alert-003": {
+      "summary": "same IP 203.0.113.88, same account it-admin",
+      "alerts": [
+        { "id": "alert-904", "source": "WAF", "timestamp": "2026-11-04T03:20:05Z", "title": "Login page scan from 203.0.113.88", "reason": "same IP", "fake": true },
+        { "id": "alert-905", "source": "IAM", "timestamp": "2026-11-04T03:31:40Z", "title": "New MFA device registered for it-admin", "reason": "same account, 4 min later", "fake": true }
+      ]
+    },
+    "alert-010": {
+      "summary": "same account adm-user3, within 10 min",
+      "alerts": [
+        { "id": "alert-908", "source": "EDR", "timestamp": "2026-11-10T22:49:12Z", "title": "PsExec from it-jump-01 to srv-app-05", "reason": "same account, 8 min later", "fake": true }
+      ]
+    },
+    "alert-011": {
+      "summary": "same account user-0142, within 8 h",
+      "alerts": [
+        { "id": "alert-901", "source": "IAM", "timestamp": "2026-11-11T03:05:20Z", "title": "VPN login for user-0142 from 203.0.113.61", "reason": "same account, 7 min earlier", "fake": true },
+        { "id": "alert-902", "source": "IAM", "timestamp": "2026-11-11T03:20:51Z", "title": "MFA push denied for user-0142", "reason": "same account, 8 min later", "fake": true },
+        { "id": "alert-903", "source": "Email", "timestamp": "2026-11-10T19:02:14Z", "title": "Password reset requested for user-0142", "reason": "same account, 8 h earlier", "fake": true }
+      ]
+    },
+    "alert-012": {
+      "summary": "same IP 203.0.113.120, same user user-0377",
+      "alerts": [
+        { "id": "alert-907", "source": "Network", "timestamp": "2026-11-12T01:40:33Z", "title": "Upload to 203.0.113.120 from user-0377", "reason": "same IP and user", "fake": true }
+      ]
+    }
+  },
+  "detail": {
+    "alert-006": {
+      "count": { "text": "1 event", "origin": "fake" },
+      "window": { "text": "11-05 08:30", "origin": "derived" },
+      "context": [
+        { "effect": "lowers", "text": "Browser update rollout on change ticket CHG-1042", "origin": "fake" }
+      ],
+      "other_measures": [
+        { "text": "Add the signer to the allow list", "fake": true },
+        { "text": "Monitor the host for 24 h", "fake": true }
+      ]
+    },
+    "alert-003": {
+      "count": { "text": "49 events: 48 failed, 1 success", "origin": "payload" },
+      "window": { "text": "11-04 03:17 to 03:27, 10 min", "origin": "derived" },
+      "context": [
+        { "effect": "raises", "text": "No VPN session from 203.0.113.88", "origin": "fake" },
+        { "effect": "raises", "text": "No change ticket for it-admin at this time", "origin": "fake" }
+      ],
+      "other_measures": [
+        { "text": "Block 203.0.113.88", "fake": true },
+        { "text": "Revoke active sessions for it-admin", "fake": true },
+        { "text": "Escalate to L2", "fake": true }
+      ]
+    },
+    "alert-011": {
+      "count": { "text": "2 logins", "origin": "payload" },
+      "window": { "text": "11-11 02:32 to 03:12, 40 min", "origin": "derived" },
+      "context": [
+        { "effect": "lowers", "text": "Corporate VPN session open for user-0142 since 03:05", "origin": "fake" },
+        { "effect": "lowers", "text": "Normal location Frankfurt (HR record)", "origin": "fake" },
+        { "effect": "raises", "text": "No travel request on file", "origin": "fake" }
+      ],
+      "other_measures": [
+        { "text": "Revoke active sessions for user-0142", "fake": true },
+        { "text": "Ask the user to confirm the new device", "fake": true },
+        { "text": "Monitor the account for 24 h", "fake": true }
+      ]
+    }
+  }
+}

@@ -87,6 +87,22 @@ export const CONCEPTS = [
     tradeoff: "Good: effort is split by lane, the row says only what the lane does not, and the buttons sit with the action they decide. Costs: the tick can be set without reading, and Quick confirm hides the evidence under \"View more details\".",
     assumes: "Clears the Quick confirm lane first from the overview, then reads each Needs review detail top-down.",
   },
+  {
+    id: "C3",
+    label: "C v3",
+    slug: "c-v3",
+    name: "Case file with severity bar",
+    kind: "novel",
+    idea: "A revision of C v2.1 from the expert session. A severity summary bar and status segments over one list, a detail panel in five sections, and Accept, Modify or Reject in one recommendations block.",
+    answers: [
+      "The status segments: Ready to confirm and Needs review. Needs review alerts have the tick \"I reviewed the evidence\", which enables Accept, Modify and Reject. Ready to confirm: 2 clicks (select, Accept). Needs review: 3 clicks (select, tick, Accept). The tick is a statement, not proof of a review.",
+      "Severity, then oldest, in every segment. The severity bar counts all open alerts (the shift summary). A click on a severity filters the list.",
+      "The alert leaves its open segment and moves to Done with a mark: a check for Accepted or Modified, an X for Rejected. The panel keeps the record (result, action, tick as set, who and when as placeholders) in place of the controls. No Undo and no next step after Reject.",
+      "Row: severity, time, id: title, the link mark (count of linked alerts) and the result mark. Detail: header id: title, then alert details, what happened (with the evidence), context, linked alerts and recommendations.",
+    ],
+    tradeoff: "Good: the shift is summarized at the top, linked alerts show before opening, and the analyst can approve a different action. Costs: a long detail panel, and linked alerts, context and other measures are fake until real sources exist.",
+    assumes: "Scans the severity bar first, works the highest severity, and reads each detail top-down before deciding.",
+  },
 ] as const;
 
 // Fields the screens need and the repo does not have. Listed, not filled.
@@ -99,4 +115,5 @@ export const MISSING = [
   "alert-003: the eval label (true_positive, reset_credentials) and the recorded answer (needs_investigation, escalate) differ. Not judged here.",
   "alert-006: the alert does not name the file that was modified.",
   "alert-011: no field for the user's normal location.",
+  "C v3: linked alerts, context, event counts and other measures do not exist in the repo. They are fake values in data/wireframe/c-v3-extras.json, marked [fake] on the page.",
 ] as const;

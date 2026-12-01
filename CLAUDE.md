@@ -27,7 +27,7 @@ The repository is part of the owner's portfolio. Keep it clean, documented and l
 ## Stack
 
 - Next.js 16 (App Router), TypeScript strict. This Next.js version has breaking changes: check `node_modules/next/dist/docs/` before using Next APIs.
-- UI: IBM Carbon (`@carbon/react`). Tailwind came with the template. Do not build new UI with Tailwind until the open styling decision in `docs/DECISIONS.md` is closed.
+- Styling: Carbon only (ADR-06). Do not use Tailwind in new code.
 - AI: provider adapter in `lib/ai/`. Claude is the default provider. Recorded fallback responses keep the demo working without network.
 
 ## Structure

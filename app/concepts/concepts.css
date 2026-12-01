@@ -176,3 +176,32 @@
 .concepts-c21-text { flex: 1; min-width: 0; }
 .concepts-c21-mark { font-weight: bold; font-size: 1.3em; line-height: 1; }
 .concepts-c21-link { text-decoration: underline; text-underline-offset: 3px; font-weight: bold; }
+
+/* Concept C v3: own classes, so earlier concepts stay exactly as they were. */
+.concepts-split-c3 { grid-template-columns: 34% 1fr; }
+.concepts-c3-list { min-width: 0; font-size: 0.9em; }
+.concepts-c3-list .concepts-block { margin-bottom: 0.3em; }
+.concepts-c3-item { display: flex; align-items: center; gap: 0.4em; border: 1px solid #aaa; padding: 0.2em 0.4em; margin-bottom: 0.3em; background: #fff; min-width: 0; }
+.concepts-c3-selected { border: 0.2em solid #222; background: #d4d4d4; font-weight: bold; }
+.concepts-c3-text { flex: 1; min-width: 0; }
+.concepts-c3-marks { display: flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.concepts-c3-linkmark { border: 1px solid #555; background: #fff; padding: 0 0.3em; font-size: 0.9em; font-weight: bold; }
+.concepts-c3-result { font-weight: bold; font-size: 1.3em; line-height: 1; }
+/* The detail holds five sections, so it runs a little smaller to fit the 16:10 frame. */
+.concepts-c3-detail { min-width: 0; font-size: 0.82em; background: #fff; }
+.concepts-c3-detail .concepts-block { margin-bottom: 0.3em; }
+.concepts-c3-head { font-size: 1.15em; font-weight: bold; background: #fff; border-width: 0 0 2px; border-color: #444; }
+.concepts-c3-h { font-size: 0.85em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; color: #333; }
+.concepts-c3-origin { font-size: 0.85em; color: #555; }
+.concepts-c3-muted { color: #888; }
+.concepts-c3-link { text-decoration: underline; text-underline-offset: 3px; font-weight: bold; }
+.concepts-c3-input { background: #fff; border-bottom: 2px solid #444; }
+.concepts-c3-empty { height: 70%; border: 1px dashed #999; background: #f7f7f7; }
+.concepts-c3-actions { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 0.3em 0.6em; align-items: center; }
+.concepts-c3-actions .concepts-block { margin: 0; }
+.concepts-c3-caption { font-size: 0.9em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.concepts-toggle:checked ~ section .concepts-shot .concepts-c3-actions .concepts-block { margin-top: 1.1em; }
+.concepts-c3-table { padding: 0; background: #fff; }
+.concepts-c3-trow { display: grid; grid-template-columns: 5.5em 5em 7em minmax(0, 1fr) 12em; gap: 0.5em; padding: 0.2em 0.4em; border-bottom: 1px solid #ddd; }
+.concepts-c3-trow span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.concepts-c3-thead { background: #e5e5e5; font-weight: bold; }
