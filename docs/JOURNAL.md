@@ -300,7 +300,7 @@ I also decided how the skill works: it proposes a score tied to what it saw on a
 * **Date:**  Day 11 of 21-day Sprint (December 1, 2026)
 * **Focus:** Concept C v3 and C v3.1, a skill review run, and the first working prototype on Carbon.
 
-**What:** I closed ADR-06: Carbon is the only styling system for the prototype and the handover. I built concept C v3 from the decisions I took after the expert session ([C v3](https://soc-alert-triage.vercel.app/concepts/c-v3)), did my own blind review, ran the review skill v0.2 on it, and built C v3.1 from my review ([C v3.1](https://soc-alert-triage.vercel.app/concepts/c-v3-1)). Then I turned C v3.1 into a working prototype on Carbon ([prototype](https://soc-alert-triage.vercel.app/prototype)). All concepts: [/concepts](https://soc-alert-triage.vercel.app/concepts).
+**What:** I closed ADR-06: Carbon is the only styling system for the prototype and the handover. I built concept C v3 from the decisions I took after the expert session ([C v3](/concepts/c-v3)), did my own blind review, ran the review skill v0.2 on it, and built C v3.1 from my review ([C v3.1](/concepts/c-v3-1)). Then I turned C v3.1 into a working prototype on Carbon ([prototype](/prototype)). All concepts: [/concepts](/concepts).
 
 **Why:** The goal of the sprint is the path from an AI prototype to a product. The wireframe gave me the flow. The prototype shows the same flow on a real design system, so a developer can take it.
 
