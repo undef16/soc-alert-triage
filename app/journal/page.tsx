@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parseJournal } from "../../lib/journal/parse";
 import { renderCardBody } from "../../lib/journal/render";
+import { SiteHeader } from "../_components/site-header";
 import "./journal.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
@@ -23,14 +24,7 @@ const META = ["15 November to 4 December 2026", "Fake data only", "Learning prot
 export default function JournalPage() {
   return (
     <div className={`${inter.className} journal-page`}>
-      <header className="journal-topbar">
-        <div className="journal-inner">
-          <span className="journal-brand">Yuri Moshayev</span>
-          <a href="https://yuri-moshayev.vercel.app/" className="journal-topLink">
-            Portfolio
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="journal-hero">

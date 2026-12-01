@@ -1,0 +1,43 @@
+/* Shared top bar. Plain CSS with a site-header- prefix, because the Tailwind rule in next.config.ts
+   breaks CSS Modules. Values match the original /journal top bar. */
+
+.site-header {
+  background: #262a3f;
+  color: #ffffff;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.site-header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+
+.site-header-brand {
+  font-weight: 600;
+}
+
+.site-header-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.site-header-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    font-size: 16px;
+  }
+
+  .site-header-inner {
+    padding: 0 16px;
+  }
+}
