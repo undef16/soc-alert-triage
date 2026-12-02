@@ -6,7 +6,7 @@
 | wireframe | 3 | own | none | 0.4 | active |
 | review | 4A | own | none | 0.2 | active |
 | critique | 4 | - | - | - | dropped (ADR-08) |
-| handover | 7 | own | - | - | planned |
+| ux-rules | 7 | own | none | 0.1 | active |
 
 Type:
 - **own:** written here. Stored in `.claude/skills/`. The source of the idea is recorded as "inspired by" with a link, or "none".

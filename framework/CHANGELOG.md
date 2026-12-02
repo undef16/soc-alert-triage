@@ -32,3 +32,7 @@
 
 ## v0.8 (2026-12-01)
 - Review skill 0.2: new section "Checks from one expert session, pending confirmation" with six checks (E1 to E6): links between items, more than one next step, queue after a decision, list and detail together, queue overview first, labels say who did what. They stay pending until a second source (another expert or a user session) confirms or drops them. When seen from code, their visual parts are not judged. The card's checks table now covers both sections.
+
+## v0.9 (2026-12-02)
+- New skill `ux-rules` 0.1 (step 7, status active). Builds or implements a screen from the product's written UX rules file (default `docs/HANDOVER.md`), using only the components and tokens it allows. When the rules have no answer it logs a question in the dev log and asks, and if no answer comes in time it makes its best choice and logs a deviation. It never edits the rules file. When work starts from existing code it records what was kept, changed or rewritten. At the end it lists every place the rules were left. Replaces the planned "handover" row in the registry.
+- Workflow step 7: done when a developer implemented the prototype with the skill and the findings are logged. A new screen is an optional second phase.

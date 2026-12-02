@@ -13,7 +13,7 @@
 | 4 | Conceptual review | review skill (designer-tuned) | review per direction, against `core/review-criteria.md` | A: Designer accepts, rejects or redirects. B: real users choose the main direction (mode from risk profile). Loop to step 3 until a direction passes |
 | 5 | Interactive prototype | Claude Code | working prototype on the core design system, deployed preview | none, goes straight to validation |
 | 6 | Validation | none (people) | findings with severity | Real users on real tasks (mode from risk profile). Findings compared with the step 4 review |
-| 7 | UX rules skill | UX rules skill (planned) | The product's UX packaged so a developer and their AI agent can build a new screen without a designer for each page | Done when a developer built a new screen with it and the findings are logged. Every question or deviation is a gap to fix |
+| 7 | UX rules skill | ux-rules skill | The product's UX packaged so a developer and their AI agent can build a new screen without a designer for each page | Done when a developer implemented the prototype with it and the findings are logged. Building a new screen with it is an optional second phase. Every question or deviation is a gap to fix |
 
 ## User validation modes (set per gate in `core/risk-profile.md`)
 

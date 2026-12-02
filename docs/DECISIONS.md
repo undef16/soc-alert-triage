@@ -43,6 +43,7 @@
   * The result may show the package is not good enough. That is a valid finding, and the package is fixed from it.
   * The test depends on the developer's availability, so Phase 3 timing depends on the call.
 * **Status:** Accepted. The developer has been contacted. The call is pending.
+* **Phase A, now:** the developer implements the prototype with the ux-rules skill.
 
 **ADR-06: Styling: Carbon vs Tailwind** (Status: Accepted, 2026-12-01)
 
@@ -127,3 +128,4 @@ Expected labels and review rules are draft v0, AI-assisted, pending security exp
 - **Consequences:**
   - The review skill must work on a product we did not build.
   - The framework must stay free of SOC facts.
+- **Phase B:** a new screen built with the ux-rules skill is optional and depends on developer time.
