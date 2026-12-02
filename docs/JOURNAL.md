@@ -324,3 +324,22 @@ I also decided how the skill works: it proposes a score tied to what it saw on a
 **Lesson:** The skill reviewed the code, not the screen. Most of my findings were visual, and the skill did not see them. It also marked my own decisions as problems, because it did not know them. It did find one real regression: the detail panel no longer started with severity. These lessons are a draft from one run, in memory/skill-lessons.md. A second lesson: "use Carbon" is not enough for the agent. Without layout, spacing and type rules, it builds a wireframe with Carbon parts. The handover must say this clearly.
 
 **AI note:** The skill stopped itself: its own rule says the builder does not review. I chose a fresh agent with no context, but the agent ran the review in the same session. The card says it is not blind, so it does not count as equal to a blind run.
+
+## Day 12: From prototype to handover
+* **Date:** Day 12 of 21-day Sprint (December 2, 2026)
+* **Focus:** A shared header and page width for the site, and the handover file for the prototype.
+
+**What:** I finished the new home page on Carbon with three ways in: [prototype](/prototype), [concepts](/concepts) and the journal. One shared header now sits on the home page, the journal and the concepts. Then I wrote docs/HANDOVER.md. It is the file a developer and their AI agent use to build a new screen in the same UX as the prototype. It has a component map (UI element to Carbon component), action rules, layout, spacing, type, color and states. I also updated the design system notes in core/, because they still said the styling decision was open.
+
+**Why:** The prototype is only a product path if someone else can build on it. On Day 11 I learned that "use Carbon" is not enough for an agent. The handover has to name our exact choices.
+
+**How:** The agent read only the prototype code and wrote every rule with a file reference. Where the code has no rule, the file says [MISSING] and does not guess. These gaps are useful: if the developer trips on one, it goes into the log. My corrections:
+- The agent put back a header I had removed on the concepts page. I kept the header and made the page width match it, so the edges line up.
+- I asked the agent to check the page widths. It built a browser test I did not ask for. It was too much, but it found the real cause, not just the symptom. Next time I say how to check.
+- The AI mixed my site layout with my product layout. The site pages have a fixed width. The product stays full width with its own header.
+- The prototype had no rule for small screens. I decided: desktop only in v0.
+- When a popup is open, two Apply buttons are on screen. I decided the popup owns the main action while it is open.
+
+**Lesson:** Site rules and product rules are different things. If I do not separate them, the agent mixes them, and a developer would squeeze a new product screen into a website column. The second lesson: the handover comes from the code, not from what we remember about the build. The brief I gave the agent had one wrong detail, and reading the code caught it.
+
+**AI note:** The agent listed where the code differs from my brief before it wrote anything, and asked me to decide. This is the behavior I want from the handover step: show the gap, do not fix it quietly.
