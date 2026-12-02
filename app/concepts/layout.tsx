@@ -7,7 +7,7 @@ import { SiteHeader } from "../_components/site-header";
 export default function Layout({ children }: LayoutProps<"/concepts">) {
   return (
     <>
-      {/* <SiteHeader /> */}
+      <SiteHeader />
       {children}
     </>
   );

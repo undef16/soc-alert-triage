@@ -1,3 +1,0 @@
-warning: in the working copy of 'docs/SPRINT_PLAN.md', LF will be replaced by CRLF the next time Git touches it
- docs/SPRINT_PLAN.md | 67 [32m++++++++++++++++++++++++++++++[m[31m-----------------------[m
- 1 file changed, 38 insertions(+), 29 deletions(-)
