@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Скругленный фон в тон сайту (deep navy Green) -->
+  <rect width="32" height="32" rx="8" fill="#1A233D" />
+  <!-- Буква Y или YM белого/пастельного цвета -->
+  <text x="50%" y="54%" dominant-baseline="central" text-anchor="middle" fill="#F6F8FC" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">
+    Y
+  </text>
+</svg>

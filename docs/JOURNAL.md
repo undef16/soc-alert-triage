@@ -347,3 +347,28 @@ I also decided how the skill works: it proposes a score tied to what it saw on a
 **Lesson:** Site rules and product rules are different things. If I do not separate them, the agent mixes them, and a developer would squeeze a new product screen into a website column. The second lesson: the handover comes from the code, not from what we remember about the build. The brief I gave the agent had one wrong detail, and reading the code caught it. My value is not the code. A developer's agent writes code in hours. My value is the decisions, in a form that development can follow without guessing. The test checks if this is true: few questions mean the package works.
 
 **AI note:** The agent listed where the code differs from my brief before it wrote anything, and asked me to decide. This is the behavior I want from the handover step: show the gap, do not fix it quietly. The agent added one strong rule by itself: if the developer answers a question from the prototype code and not from the handover, it counts as a question. This shows where the handover failed, even if nobody asks.
+
+## Day 13: The handover test
+* **Date:** Day 13 of 21-day Sprint (December 4, 2026)
+* **Focus:** A developer builds the triage flow from my handover package, and I compare it with my prototype.
+
+**What:** I sent the package to a developer: the brief, docs/HANDOVER.md, the dev log and the ux-rules skill. The developer built all four slices with their own AI agent: the frame and case file, the decision, the filter and sort, and the linked alerts popup. The results are in docs/handover/results/: the dev log and the questions the agent asked. Then I compared the build with my [prototype](/prototype) side by side.
+
+**Why:** This is phase A of the test. Can a developer take my design prototype to development with only my package?
+
+**How:** The developer's own work took about 15 minutes. The agent worked about 91 minutes, most of it on checks. The developer did not read my prototype code at all and built everything from the handover file. My corrections:
+- The agent asked all eight open gaps before writing any code. I answered them in one message and said: don't wait for me, choose, log it, go on.
+- The developer used his own process, spec-driven, with his own tools. I did not ask for this, and it is fine. My package has to work with any process.
+- The developer removed my prototype from his branch, and the brief said not to. I don't merge the branch. It is a test result, not code for my repo.
+- I wanted a live link to compare. The developer said: clone and run it, this is how normal development works. He was right, for one test a deploy is too much.
+- I thought all fonts were bigger in the build. My browser was zoomed in. At 100% the type and sizes are the same.
+
+What I found when I compared:
+1. The look came through almost 1:1: components, colors, titles, the whole style. Only the list rows have a bit more padding.
+2. The behavior did not. "AI ready" lost its meaning: in the build every alert is AI ready, because the rule lived only in my code, not in the handover.
+3. Where the handover was silent, the developer made reasonable guesses: full dates instead of time, a "0 linked" line on every row, the whole recommendation in the decision record instead of three short fields.
+4. Where the handover was wrong, the developer followed it exactly. My prototype closes the popup after Accept. The handover said the popup stays and shows the record, so the build does that. A wrong rule is worse than a missing one.
+
+**Lesson:** The handover file was enough to build the look without my code. It was not enough to build the behavior. A handover must describe not only how the product looks, but how it behaves: states, rules for showing and hiding, what happens after each action. The second lesson is about my own package: the skill said "stop and ask", the brief said "don't wait". One package, two rules, and the agent followed the stricter one.
+
+**AI note:** The agent made good product choices where my rules were silent. Without an AI answer, it offered only Reject, because Accept would approve a recommendation that does not exist. It also found that my alert list does not work with the keyboard. That gap came from my prototype, not from the developer.
