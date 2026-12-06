@@ -1,0 +1,233 @@
+/* Triage screen styles. HANDOVER §§3-6.
+ * Tokens only: every value below is var(--cds-*) or a copy of Carbon's own
+ * value with a source comment (Q3). No hex, no inline styles, no own fonts.
+ * Scope: everything sits inside .triage-app (the Theme className), so the
+ * --cds-spacing-* tokens resolve (HANDOVER §4). */
+
+.triage-app {
+  /* Spacing token copies from @carbon/layout (source comments per Q3). */
+  --cds-spacing-01: 0.125rem; /* @carbon/layout */
+  --cds-spacing-02: 0.25rem; /* @carbon/layout */
+  --cds-spacing-03: 0.5rem; /* @carbon/layout */
+  --cds-spacing-04: 0.75rem; /* @carbon/layout */
+  --cds-spacing-05: 1rem; /* @carbon/layout */
+  --cds-spacing-06: 1.5rem; /* @carbon/layout */
+  --cds-spacing-07: 2rem; /* @carbon/layout */
+  --cds-spacing-08: 2.5rem; /* @carbon/layout */
+  --cds-spacing-09: 3rem; /* @carbon/layout */
+}
+
+/* Type roles (HANDOVER §5). Size/weight/line-height/letter-spacing values
+ * from @carbon/type; the font family inherits from Carbon's own body
+ * styles, so no own font family is introduced (HANDOVER §8). */
+.triage-title {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.triage-heading {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.triage-subheading {
+  font-size: 0.875rem;
+  line-height: 1.28572;
+  font-weight: 600;
+  letter-spacing: 0.16px;
+}
+.triage-body,
+.triage-list-bullets,
+.triage-row__title {
+  font-size: 0.875rem;
+  line-height: 1.42857;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+}
+.triage-label {
+  font-size: 0.75rem;
+  line-height: 1.33333;
+  font-weight: 400;
+  letter-spacing: 0.32px;
+  color: var(--cds-text-secondary);
+}
+.triage-helper,
+.triage-origin {
+  font-size: 0.75rem;
+  line-height: 1.33333;
+  font-weight: 400;
+  letter-spacing: 0.32px;
+  color: var(--cds-text-helper);
+}
+
+/* Frame (HANDOVER §3). */
+.triage-main {
+  position: fixed;
+  inset: 3rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--cds-background);
+}
+.triage-panels {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.triage-queue {
+  flex: 0 0 26rem;
+  background: var(--cds-layer-01);
+  border-right: 1px solid var(--cds-border-strong-01);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.triage-detail {
+  flex: 1;
+  min-width: 0;
+  background: var(--cds-background);
+  padding: var(--cds-spacing-07);
+  overflow-y: auto;
+}
+.triage-detail-content {
+  max-width: 56rem;
+}
+.triage-form-area {
+  max-width: 32rem;
+  margin-top: var(--cds-spacing-05);
+}
+.triage-footer {
+  padding: var(--cds-spacing-03) var(--cds-spacing-05);
+  border-top: 1px solid var(--cds-border-subtle-01);
+  background: var(--cds-layer-01);
+}
+
+/* Case-file sections (HANDOVER §3). Header divider is stronger. */
+.triage-section {
+  padding-top: var(--cds-spacing-07);
+  padding-bottom: var(--cds-spacing-06);
+  border-top: 1px solid var(--cds-border-subtle-01);
+}
+.triage-section:last-child {
+  border-bottom: none;
+}
+.triage-section__title {
+  margin-bottom: var(--cds-spacing-05);
+}
+.triage-detail-header {
+  padding-bottom: var(--cds-spacing-06);
+  border-bottom: 1px solid var(--cds-border-strong-01);
+}
+.triage-detail-header .triage-title {
+  margin: var(--cds-spacing-03) 0;
+}
+.triage-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--cds-spacing-03);
+  flex-wrap: wrap;
+}
+.triage-inline .cds--tag {
+  margin: 0;
+}
+
+/* Read-only values: a label above body text (HANDOVER §3, Field). */
+.triage-field {
+  margin: 0;
+}
+.triage-field .triage-label {
+  display: block;
+  margin-bottom: var(--cds-spacing-02);
+}
+.triage-field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--cds-spacing-05) var(--cds-spacing-07);
+}
+
+/* Queue rows (HANDOVER §3): three lines, spacing-05 padding, wrapped title. */
+.triage-row {
+  padding: var(--cds-spacing-05);
+}
+.triage-row__top {
+  display: flex;
+  align-items: center;
+  gap: var(--cds-spacing-03);
+  flex-wrap: wrap;
+}
+.triage-row__top > .cds--tag {
+  margin: 0;
+}
+.triage-row__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--cds-spacing-03);
+  flex-wrap: wrap;
+}
+.triage-row__meta .cds--tag {
+  margin: 0;
+}
+.triage-row__title {
+  margin-top: var(--cds-spacing-03);
+  overflow-wrap: anywhere;
+}
+.triage-row--selected .triage-row__title {
+  font-weight: 600;
+}
+.triage-row__linked {
+  margin-top: var(--cds-spacing-02);
+}
+
+/* Allowed Carbon overrides (HANDOVER §8). All fragile on upgrade. */
+.triage-row .cds--contained-list-item__content {
+  white-space: normal;
+}
+.triage-row--selected .cds--contained-list-item__content {
+  background: var(--cds-layer-selected-01);
+  box-shadow: inset 3px 0 0 var(--cds-border-interactive);
+}
+.triage-row--selected .cds--contained-list-item__content:not(:disabled):hover {
+  background: var(--cds-layer-selected-hover-01);
+}
+.triage-toolbar .cds--dropdown--inline .cds--list-box__menu {
+  right: 0;
+  left: auto;
+}
+
+/* Severity filter + sort toolbar (HANDOVER §1). */
+.triage-filter {
+  padding: var(--cds-spacing-05);
+  padding-bottom: 0;
+}
+.triage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cds-spacing-03);
+  padding-bottom: var(--cds-spacing-03);
+}
+.triage-list-bullets {
+  margin: 0;
+  padding-left: var(--cds-spacing-06);
+}
+.triage-list-bullets li + li {
+  margin-top: var(--cds-spacing-02);
+}
+
+/* Empty detail panel (HANDOVER §7). */
+.triage-empty {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Modal (HANDOVER §3): intro margin + "Decide <id>" top margin. */
+.triage-modal-intro {
+  margin-bottom: var(--cds-spacing-05);
+}
+.triage-modal-decide {
+  margin-top: var(--cds-spacing-07);
+}
